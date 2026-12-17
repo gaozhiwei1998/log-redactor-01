@@ -85,7 +85,7 @@ function scrubEmails(s: string): string {
   // Density sample: extremely "@"-dense text is faster by regex.
   const sampleEnd = n < 65536 ? n : 65536;
   let sampleCount = 0;
-  for (let p = s.indexOf('@'); p >= 0 && p < sampleEnd; p = s.indexOf('@', p + 1)) sampleCount++;
+  for (let p = at; p >= 0 && p < sampleEnd; p = s.indexOf('@', p + 1)) sampleCount++;
   if (sampleCount * 24 > sampleEnd) return s.replace(EMAIL, '[EMAIL]');
 
   let parts: string[] | null = null;
